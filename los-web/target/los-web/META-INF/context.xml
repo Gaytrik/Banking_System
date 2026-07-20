@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Tomcat connection-pool configuration.
+    Copy/adapt this file to $CATALINA_HOME/conf/[engine]/[host]/los-web.xml
+    for a production Tomcat install, or leave it here for a quick local deploy
+    (Tomcat reads META-INF/context.xml bundled in the WAR automatically).
+-->
+<Context>
+
+    <Resource
+        name="jdbc/LosDB"
+        auth="Container"
+        type="javax.sql.DataSource"
+        factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+        driverClassName="com.mysql.cj.jdbc.Driver"
+        url="jdbc:mysql://localhost:3306/los_db?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"
+        username="los_user"
+        password="los_password"
+
+        initialSize="5"
+        maxActive="30"
+        maxIdle="10"
+        minIdle="5"
+        maxWait="10000"
+
+        validationQuery="SELECT 1"
+        testOnBorrow="true"
+        testWhileIdle="true"
+        timeBetweenEvictionRunsMillis="30000"
+        removeAbandoned="true"
+        removeAbandonedTimeout="60"
+        logAbandoned="true" />
+
+</Context>

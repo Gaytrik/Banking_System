@@ -1,0 +1,5 @@
+com\los\common\dto\LoanProductDTO.class
+com\los\common\dto\LoanApplicationDTO.class
+com\los\common\util\PasswordUtil.class
+com\los\common\dto\UserDTO.class
+com\los\common\dto\CustomerDTO.class

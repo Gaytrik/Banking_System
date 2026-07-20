@@ -1,0 +1,8 @@
+com\los\dao\UserDAO.class
+com\los\dao\DBConnectionUtil.class
+com\los\dao\DevConnectionFallback.class
+com\los\dao\RepaymentScheduleDAO$ScheduleRow.class
+com\los\dao\LoanProductDAO.class
+com\los\dao\CustomerDAO.class
+com\los\dao\LoanApplicationDAO.class
+com\los\dao\RepaymentScheduleDAO.class

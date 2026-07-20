@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.los</groupId>
+        <artifactId>los-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>los-ejb</artifactId>
+    <!-- 'ejb' packaging requires the maven-ejb-plugin below; produces a los-ejb.jar
+         deployable standalone on JBoss/WebLogic, or bundled inside an EAR -->
+    <packaging>ejb</packaging>
+    <name>LOS - EJB (Business Logic Layer)</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.los</groupId>
+            <artifactId>los-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.los</groupId>
+            <artifactId>los-dao</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>javax</groupId>
+            <artifactId>javaee-api</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-ejb-plugin</artifactId>
+                <version>3.2.1</version>
+                <configuration>
+                    <ejbVersion>3.2</ejbVersion>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

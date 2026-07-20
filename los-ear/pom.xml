@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.los</groupId>
+        <artifactId>los-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>los-ear</artifactId>
+    <packaging>ear</packaging>
+    <name>LOS - EAR (JBoss / WebLogic packaging)</name>
+
+    <!--
+        This module packages los-web.war + los-ejb.jar together into a single
+        deployable EAR for application servers with a real EJB container
+        (JBoss/WildFly, WebLogic). It is NOT needed for Tomcat, which deploys
+        los-web.war directly (see the root README for the Tomcat-only path).
+    -->
+
+    <dependencies>
+        <dependency>
+            <groupId>com.los</groupId>
+            <artifactId>los-web</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+        <dependency>
+            <groupId>com.los</groupId>
+            <artifactId>los-ejb</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>los-ear</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-ear-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <version>8</version>
+                    <defaultLibBundleDir>lib</defaultLibBundleDir>
+                    <modules>
+                        <webModule>
+                            <groupId>com.los</groupId>
+                            <artifactId>los-web</artifactId>
+                            <contextRoot>/los-web</contextRoot>
+                        </webModule>
+                        <ejbModule>
+                            <groupId>com.los</groupId>
+                            <artifactId>los-ejb</artifactId>
+                        </ejbModule>
+                    </modules>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,7 @@
+com\los\ejb\ApprovalWorkflowBean.class
+com\los\ejb\ApprovalWorkflowLocal.class
+com\los\ejb\InterestCalculatorLocal.class
+com\los\ejb\InterestCalculatorBean.class
+com\los\ejb\LoanEligibilityLocal$EligibilityResult.class
+com\los\ejb\LoanEligibilityBean.class
+com\los\ejb\LoanEligibilityLocal.class
