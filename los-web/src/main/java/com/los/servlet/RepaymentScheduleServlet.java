@@ -39,8 +39,12 @@ public class RepaymentScheduleServlet extends HttpServlet {
             return;
         }
 
+        int pageSize = 12; // one year of installments per page
+
         try {
             int applicationId = Integer.parseInt(request.getParameter("applicationId"));
+            int page = parsePageOrDefault(request.getParameter("page"));
+
             LoanApplicationDTO app = loanApplicationDAO.findById(applicationId);
 
             boolean isOwner = user.getCustomerId() != null && user.getCustomerId().equals(app == null ? null : app.getCustomerId());
@@ -51,8 +55,14 @@ public class RepaymentScheduleServlet extends HttpServlet {
                 return;
             }
 
+            int totalRows = repaymentScheduleDAO.countByApplication(applicationId);
+            int totalPages = Math.max(1, (int) Math.ceil(totalRows / (double) pageSize));
+            page = Math.min(Math.max(page, 1), totalPages);
+
             request.setAttribute("application", app);
-            request.setAttribute("schedule", repaymentScheduleDAO.findByApplication(applicationId));
+            request.setAttribute("schedule", repaymentScheduleDAO.findByApplication(applicationId, page, pageSize));
+            request.setAttribute("currentPage", page);
+            request.setAttribute("totalPages", totalPages);
 
         } catch (NumberFormatException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid application id");
@@ -63,5 +73,13 @@ public class RepaymentScheduleServlet extends HttpServlet {
         }
 
         request.getRequestDispatcher("/repaymentSchedule.jsp").forward(request, response);
+    }
+
+    private int parsePageOrDefault(String value) {
+        try {
+            return value == null ? 1 : Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return 1;
+        }
     }
 }

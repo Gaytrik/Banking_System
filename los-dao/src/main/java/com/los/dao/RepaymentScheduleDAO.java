@@ -12,6 +12,25 @@ public class RepaymentScheduleDAO {
         public double emiAmount;
         public Date dueDate;
         public String paidStatus;
+
+        // JavaBean getters -- required for JSP EL (${row.installmentNo} etc.)
+        // to resolve these values. Plain public fields are not enough because
+        // jakarta.el.BeanELResolver only looks for getter methods.
+        public int getInstallmentNo() {
+            return installmentNo;
+        }
+
+        public double getEmiAmount() {
+            return emiAmount;
+        }
+
+        public Date getDueDate() {
+            return dueDate;
+        }
+
+        public String getPaidStatus() {
+            return paidStatus;
+        }
     }
 
     /**
@@ -61,6 +80,47 @@ public class RepaymentScheduleDAO {
             }
         }
         return list;
+    }
+
+    /**
+     * Paginated version, same convention as LoanApplicationDAO.search():
+     * page is 1-based, pageSize is rows per page.
+     */
+    public List<ScheduleRow> findByApplication(int applicationId, int page, int pageSize) throws SQLException {
+        String sql = "SELECT installment_no, emi_amount, due_date, paid_status " +
+                     "FROM repayment_schedule WHERE application_id = ? " +
+                     "ORDER BY installment_no LIMIT ? OFFSET ?";
+        List<ScheduleRow> list = new ArrayList<>();
+
+        try (Connection conn = DBConnectionUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, applicationId);
+            ps.setInt(2, pageSize);
+            ps.setInt(3, (page - 1) * pageSize);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ScheduleRow row = new ScheduleRow();
+                    row.installmentNo = rs.getInt("installment_no");
+                    row.emiAmount = rs.getDouble("emi_amount");
+                    row.dueDate = rs.getDate("due_date");
+                    row.paidStatus = rs.getString("paid_status");
+                    list.add(row);
+                }
+            }
+        }
+        return list;
+    }
+
+    /** Total installment count for an application, used to compute total pages. */
+    public int countByApplication(int applicationId) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM repayment_schedule WHERE application_id = ?";
+        try (Connection conn = DBConnectionUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, applicationId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        }
     }
 
     public void markInstallmentPaid(int applicationId, int installmentNo) throws SQLException {
